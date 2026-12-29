@@ -56,6 +56,19 @@ header nav a.soon{color:var(--mute)}
 @media(max-width:600px){header nav a{padding:10px 8px;font-size:13px}.soc a{width:40px}}
 @media(max-width:480px){header nav{display:none}.soc{margin-left:auto}}
 
+.proj.light .phero{color:var(--bone)}
+/* me encanta */
+.like{gap:8px;cursor:pointer;background:transparent;font-family:inherit}
+.like svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.like.on{background:#E0475B;border-color:#E0475B;color:#fff}
+.like.on svg{fill:#fff;stroke:#fff}
+.like .n:not(:empty){padding-left:8px;margin-left:2px;border-left:1px solid currentColor}
+.like:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.like.pop svg{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.proj.light .like{color:#1d2230;border-color:#1d2230}.proj.light .like.on{color:#fff;border-color:#E0475B}
+.index .lk{position:absolute;top:10px;right:10px;font-style:normal;font-size:13px;font-weight:600;background:rgba(10,14,25,.8);padding:4px 10px;border-radius:99px}
+
 /* portada */
 .brand{display:flex;align-items:center;gap:22px;margin-bottom:30px}
 .brand img{width:clamp(130px,18vw,220px);height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
@@ -214,6 +227,7 @@ body.noscroll #arriba{display:none}
     <p class="role">Arquitecto · Universidad del Atlántico. Diseño, modelado, render y patrimonio.</p>
     <div class="cta">
       <a class="btn main" href="#proyectos">Ver proyectos</a>
+      <button class="like btn" type="button" data-k="portafolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.5 1.1 5.3 3 1.8-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lt">Me encanta</span><span class="n"></span></button>
       <a class="btn ic" href="https://wa.me/573202268003?text=Hola%20Sergio%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.2-.2z"/></svg>WhatsApp</a>
       <a class="btn ic" href="https://www.instagram.com/lcstudio.arq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>Instagram</a>
     </div>
@@ -276,7 +290,8 @@ body.noscroll #arriba{display:none}
         <a href="https://seccionaurea.org" target="_blank" rel="noopener"><small>Web Corporación Sección Áurea</small>seccionaurea.org</a>
       </div>
     </div>
-    <div class="copo small" id="copo-fin"><div class="bubble">Eso es todo por ahora. Sergio sigue sumando proyectos, así que vuelve pronto.</div></div>
+    <div><p style="margin-bottom:12px;color:var(--mute)">¿Te gustó el portafolio?</p><button class="like btn" type="button" data-k="portafolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.5 1.1 5.3 3 1.8-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lt">Me encanta</span><span class="n"></span></button>
+    <div class="copo small" id="copo-fin" style="margin-top:26px"><div class="bubble">Eso es todo por ahora. Sergio sigue sumando proyectos, así que vuelve pronto.</div></div></div>
   </div>
 </section>
 </main>
@@ -359,7 +374,7 @@ const P=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=k=>`img/${k}.jpg`;
-document.getElementById('indice').innerHTML=P.map(p=>`<a href="#${p.id}"><img loading="lazy" src="${src(p.thumb)}" alt=""><span>${esc(p.t)}<small>${esc(p.when)}</small></span></a>`).join('');
+document.getElementById('indice').innerHTML=P.map(p=>`<a href="#${p.id}"><img loading="lazy" src="${src(p.thumb)}" alt=""><span>${esc(p.t)}<small>${esc(p.when)}</small></span><i class="lk" data-k="${p.id}" hidden></i></a>`).join('');
 const gal=(g,pi,gi)=>`<div class="gal"><h3>${esc(g.h)}</h3>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}<div class="strip${g.plans?' plans':''}${g.tall?' tall':''}${g.sheets?' sheets':''}" id="s${pi}-${gi}">${g.items.map(([k,c])=>`<figure><img loading="lazy" src="${src(k)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${g.items.length>1?`<div class="gnav"><button data-s="s${pi}-${gi}" data-d="-1" aria-label="Anterior">‹</button><button data-s="s${pi}-${gi}" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`;
 const render=(p,i)=>`
 <article class="proj${p.light?' light':''}" id="${p.id}">
@@ -372,6 +387,7 @@ const render=(p,i)=>`
     ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
    </div>
    <div><dl class="meta">${p.meta.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    <p style="margin-top:18px"><button class="like btn" type="button" data-k="${p.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.5 1.1 5.3 3 1.8-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lt">Me encanta</span><span class="n"></span></button></p>
     ${p.link?`<p style="margin-top:18px"><a class="btn" href="${p.link[0]}" target="_blank" rel="noopener">${esc(p.link[1])} ›</a></p>`:''}
     ${p.copo?`<div class="copo small" data-copo><div class="bubble">${esc(p.copo)}</div></div>`:''}
    </div>
@@ -386,6 +402,26 @@ const style='arcilla';
 const copos=root=>root.querySelectorAll('.copo').forEach((el,i)=>{if(!el.querySelector('svg'))el.insertAdjacentHTML('afterbegin',copoSVG(style,{mood:i%2?'feliz':'habla'}))});
 copos(document);
 
+// me encanta (contador compartido en Abacus; si falla, la página sigue igual)
+const API='https://abacus.jasoncameron.dev',NS='lcstudioarq-portafolio',cnt={};
+let mine=[];try{mine=JSON.parse(localStorage.getItem('lc-likes')||'[]')}catch(e){}
+const paint=k=>{
+  document.querySelectorAll(`.like[data-k="${k}"]`).forEach(b=>{
+    const on=mine.includes(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+    b.querySelector('.lt').textContent=on?'Te encanta':'Me encanta';
+    b.querySelector('.n').textContent=k in cnt?cnt[k]:'';});
+  document.querySelectorAll(`.lk[data-k="${k}"]`).forEach(i=>{if(cnt[k]>0){i.textContent='♥ '+cnt[k];i.hidden=false}});
+};
+const getC=k=>fetch(`${API}/get/${NS}/${k}`).then(r=>r.status===404?{value:0}:r.ok?r.json():Promise.reject()).then(d=>{cnt[k]=d.value|0;paint(k)}).catch(()=>paint(k));
+['portafolio',...P.map(p=>p.id)].forEach(getC);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.like');if(!b)return;e.preventDefault();
+  const k=b.dataset.k;if(mine.includes(k)){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');return;}
+  mine.push(k);try{localStorage.setItem('lc-likes',JSON.stringify(mine))}catch(e){}
+  b.classList.add('pop');paint(k);
+  fetch(`${API}/hit/${NS}/${k}`).then(r=>r.ok?r.json():Promise.reject()).then(d=>{cnt[k]=d.value|0;paint(k)}).catch(()=>{});
+});
+const paintAll=root=>root.querySelectorAll('.like').forEach(b=>paint(b.dataset.k));
 // ventana de proyecto
 const M=document.getElementById('modal'),MB=document.getElementById('mbody'),MT=document.getElementById('mtit');
 let last=null;
@@ -393,7 +429,7 @@ const open=id=>{
   const i=P.findIndex(p=>p.id===id); if(i<0){shut();return;}
   const p=P[i],n=P[(i+1)%P.length];
   MB.innerHTML=render(p,i)+`<div class="mnext wrap"><a class="btn" href="#proyectos">‹ Ver todos los proyectos</a><a class="btn main" href="#${n.id}">Siguiente: ${esc(n.n)} ›</a></div>`;
-  copos(MB); MT.textContent=p.n;
+  copos(MB); paintAll(MB); MT.textContent=p.n;
   if(M.hidden){last=document.activeElement;M.hidden=false;document.body.classList.add('noscroll');}
   M.scrollTop=0; document.getElementById('mcerrar').focus({preventScroll:true});
 };
