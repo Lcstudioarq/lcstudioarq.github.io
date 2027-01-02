@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LC DEV · Diseño y desarrollo de páginas web</title>
+<meta name="description" content="LC DEV, la rama de LC Studio que diseña y desarrolla páginas web a medida: portafolios, páginas para negocios y visores 3D para inmobiliarias. Barranquilla, Colombia.">
+<meta name="claude:search" content="LC DEV, rama de LC Studio en Barranquilla que diseña y desarrolla páginas web a medida: portafolios para profesionales, páginas para negocios con contacto por WhatsApp y páginas con modelos 3D que se giran y se recorren, para inmobiliarias y constructoras. Muestra sus proyectos: el portafolio web de arquitectura, un visor 3D de una casa y MEDICITAS WEB, un sistema de citas médicas en desarrollo.">
+<meta property="og:title" content="LC DEV · Diseño y desarrollo de páginas web">
+<meta property="og:description" content="Páginas a medida, hechas desde la mirada de un arquitecto.">
+<meta property="og:image" content="https://lcstudioarq.github.io/dev/img/og_dev.jpg">
+<meta property="og:url" content="https://lcstudioarq.github.io/dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/logo_dev_s.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#0F1423;--deep:#0a0e19;--bone:#F3F1EC;--ice:#9DB8E0;--blue:#4C8DFF;--mute:rgba(243,241,236,.7);--line:rgba(157,184,224,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--navy);color:var(--bone);font:16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ice)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.k{font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ice);margin-bottom:14px}
+section{padding:96px 0}
+header{position:sticky;top:0;z-index:20;background:rgba(10,14,25,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+header .logo img{height:40px;width:auto}
+nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+nav a{color:var(--bone);text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--blue)}
+.arqlink{font-size:13px;color:var(--ice);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:99px;white-space:nowrap}
+.arqlink:hover{border-color:var(--ice)}
+.langbtn{min-width:44px;height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--bone);font:600 13px Montserrat,sans-serif;cursor:pointer}
+.langbtn:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{padding:90px 0 80px;background:radial-gradient(70% 90% at 80% 40%,#16305f 0%,rgba(15,20,35,0) 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.big{font-size:clamp(76px,13vw,160px);font-weight:800;line-height:.9;letter-spacing:-.02em}
+.big b{display:block;color:var(--blue)}
+.hsub{font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:26px}
+.lead{font-size:18px;color:var(--mute);margin-top:14px;max-width:32ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--ice);color:var(--bone);text-decoration:none;font-weight:600;font-size:15px;background:transparent}
+.btn svg{width:18px;height:18px}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.mock{position:relative}
+.laptop{background:#05070d;border-radius:14px;padding:10px 10px 0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.laptop img{border-radius:6px 6px 0 0}
+.laptop::after{content:"";display:block;height:14px;margin:0 -30px;background:linear-gradient(#c8ccd4,#8b909a);border-radius:0 0 12px 12px}
+.phone{position:absolute;right:-10px;bottom:-40px;width:30%;background:#05070d;border-radius:22px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.phone img{border-radius:16px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:40px}
+.sv{border-top:2px solid var(--line);padding:18px 2px}
+.sv .n{color:var(--blue);font-weight:700;font-size:14px}
+.sv h3{margin:8px 0}
+.sv p{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--blue);color:#fff;border-radius:99px;padding:3px 10px;vertical-align:middle;margin-left:6px}
+.sv.nuevo{border-top-color:var(--blue)}
+.projs{display:grid;gap:64px;margin-top:48px}
+.pj{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.pj:nth-child(even) .pimg{order:2}
+.pimg{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05070d}
+.pimg img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pk{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:99px;border:1px solid var(--ice);color:var(--ice);margin-bottom:14px}
+.pk.live{border-color:#3fbf7f;color:#6fe0a6}
+.pk.dev{border-color:#E3A13B;color:#f0c37a}
+.pj h3{font-size:clamp(24px,3vw,32px)}
+.pj p{color:var(--mute);margin-top:14px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.stack li{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 10px;color:var(--ice)}
+.pj .cta{margin-top:22px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.thumbs a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top}
+.steps{margin-top:40px;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.st span{width:52px;height:52px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--ice)}
+.st p{color:var(--mute)}
+.how{background:var(--deep)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.clist{display:grid;gap:12px}
+.clist a{display:flex;flex-direction:column;padding:14px 18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--bone)}
+.clist a:hover{border-color:var(--blue)}
+.clist small{color:var(--ice);font-size:13px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:46px;width:auto}
+.wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:30}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:900px){.hero .wrap,.pj,.contact .wrap{grid-template-columns:1fr}.pj:nth-child(even) .pimg{order:0}.mock{margin:10px 12px 40px}nav{display:none}.arqlink{margin-left:auto}section{padding:72px 0}}
+@media (max-width:420px){.arqlink{display:none}.langbtn{margin-left:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="LC DEV, inicio"><img src="img/logo_dev_h.png" alt="LC DEV, diseño y desarrollo web"></a>
+  <nav aria-label="Secciones"><a href="#servicios" data-t="nav1">Servicios</a><a href="#proyectos" data-t="nav2">Proyectos</a><a href="#proceso" data-t="nav3">Cómo trabajamos</a><a href="#contacto" data-t="nav4">Contacto</a></nav>
+  <a class="arqlink" href="../" data-t="arq">Portafolio de arquitectura</a>
+  <button id="lang" class="langbtn" type="button" aria-label="English version">EN</button>
+</div></header>
+<main>
+<div class="hero" id="inicio"><div class="wrap">
+  <div>
+    <p class="k" data-t="k1">LC Studio · Rama 02</p>
+    <h1 class="big">LC<b>DEV</b></h1>
+    <p class="hsub" data-t="h1sub">Diseño y desarrollo de páginas web</p>
+    <p class="lead" data-t="lead">Páginas a medida, hechas desde la mirada de un arquitecto.</p>
+    <div class="cta"><a class="btn main" href="#proyectos" data-t="cta1">Ver proyectos</a><a class="btn" href="https://wa.me/573202268003?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.2-.2z"/></svg><span data-t="cta2">Pide tu página</span></a></div>
+  </div>
+  <div class="mock"><div class="laptop"><img src="img/shot_portafolio.jpg" alt="Portafolio web de LC Studio en un computador" width="1440" height="900"></div>
+  <div class="phone"><img src="img/med_m01_inicio.jpg" alt="MEDICITAS WEB en un teléfono"></div></div>
+</div></div>
+
+<section id="servicios"><div class="wrap">
+  <p class="k" data-t="ks">Servicios</p><h2 data-t="hs">Lo que hacemos</h2>
+  <div class="sgrid">
+    <div class="sv"><span class="n">01</span><h3 data-t="s1t">Portafolios</h3><p data-t="s1d">Para arquitectos, diseñadores y profesionales que quieren mostrar su trabajo con un solo enlace.</p></div>
+    <div class="sv"><span class="n">02</span><h3 data-t="s2t">Páginas para negocios</h3><p data-t="s2d">Para empresas y negocios de cualquier tipo: servicios, proyectos y contacto directo por WhatsApp.</p></div>
+    <div class="sv nuevo"><span class="n">03</span><h3><span data-t="s3t">Páginas web con modelos 3D</span> <span class="tag" data-t="new">Nuevo</span></h3><p data-t="s3d">Para inmobiliarias y constructoras: el cliente gira y recorre el proyecto desde el teléfono o el computador, antes de que exista.</p></div>
+    <div class="sv"><span class="n">04</span><h3 data-t="s4t">En dos idiomas</h3><p data-t="s4d">Español e inglés, si lo necesitas.</p></div>
+  </div>
+</div></section>
+
+<section id="proyectos" style="background:var(--deep)"><div class="wrap">
+  <p class="k" data-t="kp">Proyectos</p><h2 data-t="hp">Lo que hemos hecho</h2>
+  <div class="projs">
+    <article class="pj">
+      <a class="pimg" href="../" aria-label="Abrir el portafolio de arquitectura"><img src="img/shot_portafolio.jpg" alt="Portada del portafolio web de LC Studio" loading="lazy"></a>
+      <div><span class="pk live" data-t="p1k">En línea</span><h3 data-t="p1t">Portafolio de arquitectura LC Studio</h3>
+      <p data-t="p1d">La página principal del estudio: proyectos que se abren en una ventana, visor de imágenes, un personaje narrador, español e inglés, contadores de "me encanta", portafolio en PDF para descargar y vista previa del enlace para WhatsApp.</p>
+      <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+      <div class="cta"><a class="btn main" href="../" data-t="p1a">Abrir la página</a></div></div>
+    </article>
+    <article class="pj">
+      <a class="pimg" href="visor/" aria-label="Abrir el visor 3D"><img src="img/shot_visor.jpg" alt="Visor 3D de una casa de dos pisos" loading="lazy"></a>
+      <div><span class="pk" data-t="p2k">Demo</span><h3 data-t="p2t">Visor 3D de una casa de dos pisos</h3>
+      <p data-t="p2d">Un visor propio: la casa se gira desde afuera o se recorre por dentro con joystick en el teléfono o con el teclado en el computador, con vistas como sala, cocina y terraza. La casa es un modelo de ejemplo.</p>
+      <ul class="stack"><li>three.js</li><li>glTF</li><li>JavaScript</li></ul>
+      <div class="cta"><a class="btn main" href="visor/" data-t="p2a">Probar el visor</a></div></div>
+    </article>
+    <article class="pj">
+      <a class="pimg" href="medicitas/login.html" aria-label="Abrir la demo de MEDICITAS WEB"><img src="img/med_01_inicio.jpg" alt="Pantalla de inicio de MEDICITAS WEB con las citas del día" loading="lazy"></a>
+      <div><span class="pk dev" data-t="p3k">En desarrollo</span><h3 data-t="p3t">MEDICITAS WEB</h3>
+      <p data-t="p3d">Sistema de gestión de citas médicas para la recepción de una clínica, de mis estudios de desarrollo de software. 11 pantallas enlazadas: inicio de sesión, citas del día, registro y cancelación de citas, y registro de pacientes, médicos, empleados, consultorios, medicamentos y tratamientos. Diseño adaptable al celular; la base de datos MySQL (8 tablas y 3 vistas) está diseñada pero aún no está conectada, así que la demo usa datos de ejemplo.</p>
+      <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap 5</li><li>MySQL</li></ul>
+      <div class="thumbs">
+        <a href="img/med_00_login.jpg" target="_blank"><img src="img/med_00_login.jpg" alt="Inicio de sesión" loading="lazy"></a>
+        <a href="img/med_02_registrar_cita.jpg" target="_blank"><img src="img/med_02_registrar_cita.jpg" alt="Formulario para registrar una cita" loading="lazy"></a>
+        <a href="img/med_m03_registrar_cita.jpg" target="_blank"><img src="img/med_m03_registrar_cita.jpg" alt="Registrar cita en el celular" loading="lazy"></a>
+        <a href="img/med_diagrama_base_datos.jpg" target="_blank"><img src="img/med_diagrama_base_datos.jpg" alt="Diagrama de la base de datos" loading="lazy"></a>
+      </div>
+      <div class="cta"><a class="btn main" href="medicitas/login.html" data-t="p3a">Ver la demo</a><a class="btn" href="img/med_diagrama_base_datos.jpg" target="_blank" data-t="p3b">Diagrama de la base de datos</a></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="how" id="proceso"><div class="wrap">
+  <p class="k" data-t="kh">Cómo trabajamos</p><h2 data-t="hh">De la idea a tu página</h2>
+  <div class="steps">
+    <div class="st"><span>1</span><div><h3 data-t="h1t">Conversamos</h3><p data-t="h1d">Qué quieres mostrar y a quién.</p></div></div>
+    <div class="st"><span>2</span><div><h3 data-t="h2t">Diseñamos</h3><p data-t="h2d">Estructura, textos e imágenes de cada sección.</p></div></div>
+    <div class="st"><span>3</span><div><h3 data-t="h3t">Desarrollamos</h3><p data-t="h3d">La probamos en celular y computador.</p></div></div>
+    <div class="st"><span>4</span><div><h3 data-t="h4t">Publicamos</h3><p data-t="h4d">Te la entregamos en línea y lista para compartir.</p></div></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+  <div><p class="k" data-t="kc">Contacto</p><h2 data-t="hc">¿Necesitas tu página?</h2><p style="margin-top:18px;color:var(--mute)" data-t="cd">Cuéntame qué hace tu negocio y qué quieres mostrar. Te respondo por WhatsApp.</p></div>
+  <div class="clist">
+    <a href="https://wa.me/573202268003?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener"><small data-t="c1">WhatsApp</small>320 226 8003</a>
+    <a href="mailto:sgutierrezlc@gmail.com"><small data-t="c2">Correo</small>sgutierrezlc@gmail.com</a>
+    <a href="https://www.instagram.com/lcstudio.arq/" target="_blank" rel="noopener"><small data-t="c3">Instagram</small>@lcstudio.arq</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><img src="img/logo_dev_h.png" alt="LC DEV"><span><span data-t="foot">LC DEV es una rama de LC Studio.</span> <a href="../" data-t="footarq">Ver el portafolio de arquitectura</a></span><span>© 2027 LC Studio</span></div></footer>
+<a class="wa-float" href="https://wa.me/573202268003?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.2-.2z"/></svg></a>
+<script>
+const EN={"nav1": "Services", "nav2": "Projects", "nav3": "How we work", "nav4": "Contact", "arq": "Architecture portfolio", "k1": "LC Studio · Branch 02", "h1sub": "Website design and development", "lead": "Custom websites, made with an architect's eye.", "cta1": "See projects", "cta2": "Ask for your website", "ks": "Services", "hs": "What we do", "s1t": "Portfolios", "s1d": "For architects, designers and professionals who want to show their work with a single link.", "s2t": "Business websites", "s2d": "For companies and businesses of any kind: services, projects and direct contact by WhatsApp.", "s3t": "Websites with 3D models", "s3d": "For real estate agencies and developers: buyers rotate and walk through the project on a phone or computer before it is built.", "s4t": "In two languages", "s4d": "Spanish and English, if you need them.", "new": "New", "kp": "Projects", "hp": "What we have built", "p1k": "Live", "p1t": "LC Studio architecture portfolio", "p1d": "The studio's main website: projects that open in a window, image viewer, narrator character, Spanish and English, like counters, a downloadable PDF and a link preview for WhatsApp.", "p1a": "Open the website", "p2k": "Demo", "p2t": "3D viewer of a two-storey house", "p2d": "Our own viewer: the house can be rotated from outside or walked through inside with a joystick on the phone or the keyboard on the computer, with views like living room, kitchen and terrace. The house is a sample model.", "p2a": "Try the viewer", "p3k": "In development", "p3t": "MEDICITAS WEB", "p3d": "A medical appointment system for a clinic's reception desk, from my software development studies. 11 linked screens: login, the day's appointments, booking and cancelling appointments, and registering patients, doctors, staff, consulting rooms, medicines and treatments. Responsive design; the MySQL database (8 tables and 3 views) is designed but not connected yet, so the demo uses sample data.", "p3a": "See the demo", "p3b": "Database diagram", "kh": "How we work", "hh": "From the idea to your website", "h1t": "We talk", "h1d": "What you want to show and to whom.", "h2t": "We design", "h2d": "Structure, texts and images for each section.", "h3t": "We build", "h3d": "We test it on phone and computer.", "h4t": "We publish", "h4d": "We deliver it online, ready to share.", "kc": "Contact", "hc": "Do you need your website?", "cd": "Tell me what your business does and what you want to show. I'll answer by WhatsApp.", "c1": "WhatsApp", "c2": "Email", "c3": "Instagram", "foot": "LC DEV is a branch of LC Studio.", "footarq": "See the architecture portfolio"};
+const ES={};document.querySelectorAll('[data-t]').forEach(e=>ES[e.dataset.t]=e.innerHTML);
+const set=l=>{try{localStorage.setItem('lc-lang',l)}catch(e){}document.documentElement.lang=l;
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=l==='en'&&EN[e.dataset.t]?EN[e.dataset.t]:ES[e.dataset.t]);
+const b=document.getElementById('lang');b.textContent=l==='en'?'ES':'EN';b.setAttribute('aria-label',l==='en'?'Versión en español':'English version');
+document.title=l==='en'?'LC DEV · Website design and development':'LC DEV · Diseño y desarrollo de páginas web';};
+let lang='es';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lc-lang')||'es'}catch(e){}
+document.getElementById('lang').onclick=()=>{lang=lang==='en'?'es':'en';set(lang)};
+if(lang==='en')set('en');
+</script>
+</body>
+</html>

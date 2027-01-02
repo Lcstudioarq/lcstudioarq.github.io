@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MEDICITAS WEB - Sistema de Gestión de Citas Médicas">
+  <title>Cancelar cita | MEDICITAS WEB</title>
+  <link rel="icon" href="assets/img/logo-medicitas.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Ir al contenido principal</a>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="mc-barra d-flex align-items-center px-3 px-lg-4 gap-3">
+    <button class="btn btn-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral"
+            aria-controls="menuLateral" aria-label="Abrir menú">
+      <i class="bi bi-list fs-4" aria-hidden="true"></i>
+    </button>
+    <a class="mc-marca d-flex align-items-center gap-2 me-auto" href="index.html">
+      <img src="assets/img/logo-medicitas.png" alt="Logo de MEDICITAS WEB">
+      <span>
+        <span class="nombre d-block">MEDICITAS WEB</span>
+        <span class="lema d-none d-sm-block">Sistema de Gestión de Citas Médicas</span>
+      </span>
+    </a>
+    <span class="mc-usuario d-none d-md-inline"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>Usuario: Recepcionista</span>
+    <a class="btn btn-salir" href="login.html"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Cerrar sesión</span><span class="visually-hidden d-sm-none">Cerrar sesión</span></a>
+  </header>
+
+  <div class="mc-cuerpo">
+    <!-- ===== Menú lateral (offcanvas en celular) ===== -->
+    <nav class="mc-menu offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-label="Menú principal">
+      <div class="offcanvas-header d-lg-none">
+        <p class="offcanvas-title h5 mb-0" id="menuLateralTitulo">Menú</p>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+      </div>
+      <div class="offcanvas-body d-block py-2">
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Citas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="citas-registrar.html"><i class="bi bi-calendar-plus" aria-hidden="true"></i>Registrar cita</a></li>
+          <li class="nav-item"><a class="nav-link" href="citas-cancelar.html" aria-current="page"><i class="bi bi-calendar-x" aria-hidden="true"></i>Cancelar cita</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Personas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="pacientes-registrar.html"><i class="bi bi-person-vcard" aria-hidden="true"></i>Pacientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicos-registrar.html"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Médicos</a></li>
+          <li class="nav-item"><a class="nav-link" href="empleados-registrar.html"><i class="bi bi-person-badge" aria-hidden="true"></i>Empleados</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Recursos</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="consultorios-registrar.html"><i class="bi bi-door-open" aria-hidden="true"></i>Consultorios</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicamentos-registrar.html"><i class="bi bi-capsule" aria-hidden="true"></i>Medicamentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="tratamientos-registrar.html"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>Tratamientos</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Ayuda</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="mapa-navegacion.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Mapa de navegación</a></li>
+          </ul>
+      </div>
+    </nav>
+
+    <!-- ===== Contenido principal ===== -->
+    <main id="contenido" class="mc-contenido" tabindex="-1">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-item"><a href="citas-registrar.html">Citas</a></li><li class="breadcrumb-item active" aria-current="page">Cancelar cita</li></ol></nav>
+      <div id="zonaMensajes" aria-live="polite"></div>
+
+      <h1 class="mc-titulo">Cancelar cita médica</h1>
+      <form id="formBuscarCita" class="mc-tarjeta mb-4" novalidate>
+        <div class="row g-3 align-items-end">
+          
+          <div class="col-md-5">
+            <label for="cancDocumento" class="form-label">Documento del paciente <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="cancDocumento" name="cancDocumento" required inputmode="numeric" pattern="[0-9]{6,12}" placeholder="Ej.: 1234567890">
+            <div class="invalid-feedback" id="cancDocumentoError">Escriba el número de documento (solo números, de 6 a 12 dígitos).</div>
+          </div>
+          
+          <div class="col-md-4">
+            <label for="cancFecha" class="form-label">Fecha de la cita</label>
+            <input type="date" class="form-control" id="cancFecha" name="cancFecha" >
+            <div class="invalid-feedback" id="cancFechaError">Escriba fecha de la cita.</div>
+          </div>
+          <div class="col-md-3 d-grid">
+            <button type="submit" class="btn btn-mc-secundario"><i class="bi bi-search me-1" aria-hidden="true"></i>Buscar citas</button>
+          </div>
+        </div>
+      </form>
+
+      <section id="resultadoBusqueda" class="mc-tarjeta" aria-labelledby="tituloResultado" hidden>
+        <h2 id="tituloResultado" class="mc-subtitulo mb-3">Citas programadas (<span id="cantidadCitas">0</span>)</h2>
+        <div class="table-responsive">
+          <table class="table mc-tabla" id="tablaCitas">
+            <caption class="visually-hidden">Citas encontradas para el paciente</caption>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Médico</th><th scope="col">Consultorio</th><th scope="col">Estado</th><th scope="col" class="text-end">Acción</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="texto-suave small mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>La cita no se borra: su estado cambia a <strong>Cancelada</strong>. Solo se pueden cancelar citas futuras.</p>
+      </section>
+      <div class="mt-3"><a href="index.html" class="btn btn-mc-claro"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver</a></div>
+    </main>
+  </div>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="mc-pie d-flex flex-wrap justify-content-between gap-2">
+    <span>&copy; <span data-anio>2026</span> MEDICITAS WEB</span>
+    <span><a href="mapa-navegacion.html">Mapa del sitio</a><a href="#ayuda">Ayuda</a><a href="#contacto">Contacto</a></span>
+  </footer>
+
+  <!-- Confirmar cancelación -->
+  <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="tituloConfirmar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header aviso">
+          <h2 class="modal-title h5" id="tituloConfirmar"><i class="bi bi-question-circle-fill" aria-hidden="true"></i>Confirmar cancelación</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>¿Está seguro de cancelar <strong id="confTexto"></strong>?</p>
+          <form id="formMotivo" novalidate>
+            <label for="cancMotivo" class="form-label">Motivo de la cancelación <span class="obligatorio" aria-hidden="true">*</span></label>
+            <textarea id="cancMotivo" class="form-control" rows="2" required></textarea>
+            <div class="invalid-feedback">Escriba el motivo de la cancelación.</div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-mc-claro" data-bs-dismiss="modal" autofocus>No, volver</button>
+          <button type="button" class="btn btn-mc-peligro" id="btnConfirmarCancelacion"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Sí, cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MEDICITAS WEB - Sistema de Gestión de Citas Médicas">
+  <title>Registrar paciente | MEDICITAS WEB</title>
+  <link rel="icon" href="assets/img/logo-medicitas.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Ir al contenido principal</a>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="mc-barra d-flex align-items-center px-3 px-lg-4 gap-3">
+    <button class="btn btn-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral"
+            aria-controls="menuLateral" aria-label="Abrir menú">
+      <i class="bi bi-list fs-4" aria-hidden="true"></i>
+    </button>
+    <a class="mc-marca d-flex align-items-center gap-2 me-auto" href="index.html">
+      <img src="assets/img/logo-medicitas.png" alt="Logo de MEDICITAS WEB">
+      <span>
+        <span class="nombre d-block">MEDICITAS WEB</span>
+        <span class="lema d-none d-sm-block">Sistema de Gestión de Citas Médicas</span>
+      </span>
+    </a>
+    <span class="mc-usuario d-none d-md-inline"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>Usuario: Recepcionista</span>
+    <a class="btn btn-salir" href="login.html"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Cerrar sesión</span><span class="visually-hidden d-sm-none">Cerrar sesión</span></a>
+  </header>
+
+  <div class="mc-cuerpo">
+    <!-- ===== Menú lateral (offcanvas en celular) ===== -->
+    <nav class="mc-menu offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-label="Menú principal">
+      <div class="offcanvas-header d-lg-none">
+        <p class="offcanvas-title h5 mb-0" id="menuLateralTitulo">Menú</p>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+      </div>
+      <div class="offcanvas-body d-block py-2">
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Citas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="citas-registrar.html"><i class="bi bi-calendar-plus" aria-hidden="true"></i>Registrar cita</a></li>
+          <li class="nav-item"><a class="nav-link" href="citas-cancelar.html"><i class="bi bi-calendar-x" aria-hidden="true"></i>Cancelar cita</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Personas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="pacientes-registrar.html" aria-current="page"><i class="bi bi-person-vcard" aria-hidden="true"></i>Pacientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicos-registrar.html"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Médicos</a></li>
+          <li class="nav-item"><a class="nav-link" href="empleados-registrar.html"><i class="bi bi-person-badge" aria-hidden="true"></i>Empleados</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Recursos</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="consultorios-registrar.html"><i class="bi bi-door-open" aria-hidden="true"></i>Consultorios</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicamentos-registrar.html"><i class="bi bi-capsule" aria-hidden="true"></i>Medicamentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="tratamientos-registrar.html"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>Tratamientos</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Ayuda</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="mapa-navegacion.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Mapa de navegación</a></li>
+          </ul>
+      </div>
+    </nav>
+
+    <!-- ===== Contenido principal ===== -->
+    <main id="contenido" class="mc-contenido" tabindex="-1">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-item"><a href="pacientes-registrar.html">Pacientes</a></li><li class="breadcrumb-item active" aria-current="page">Registrar paciente</li></ol></nav>
+      <div id="zonaMensajes" aria-live="polite"></div>
+
+      <h1 class="mc-titulo">Registrar paciente</h1>
+      <form id="formPaciente" class="mc-tarjeta" novalidate>
+        <div class="row g-3">
+          
+          <div class="col-md-6">
+            <label for="pacTipoDoc" class="form-label">Tipo de documento <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select class="form-select" id="pacTipoDoc" name="pacTipoDoc" required >
+              <option value="">Seleccione</option><option value="CC">Cédula de ciudadanía</option><option value="TI">Tarjeta de identidad</option><option value="CE">Cédula de extranjería</option><option value="RC">Registro civil</option><option value="PA">Pasaporte</option>
+            </select>
+            <div class="invalid-feedback">Seleccione tipo de documento.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="pacDocumento" class="form-label">Número de documento <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="pacDocumento" name="pacDocumento" required inputmode="numeric" pattern="[0-9]{6,12}">
+            <div class="invalid-feedback" id="pacDocumentoError">Escriba el número de documento (solo números, de 6 a 12 dígitos).</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="pacNombre1" class="form-label">Primer nombre <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="pacNombre1" name="pacNombre1" required autocomplete="given-name">
+            <div class="invalid-feedback" id="pacNombre1Error">Escriba primer nombre.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="pacNombre2" class="form-label">Segundo nombre</label>
+            <input type="text" class="form-control" id="pacNombre2" name="pacNombre2" autocomplete="additional-name">
+            <div class="invalid-feedback" id="pacNombre2Error">Escriba segundo nombre.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="pacApellido1" class="form-label">Primer apellido <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="pacApellido1" name="pacApellido1" required autocomplete="family-name">
+            <div class="invalid-feedback" id="pacApellido1Error">Escriba primer apellido.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="pacApellido2" class="form-label">Segundo apellido</label>
+            <input type="text" class="form-control" id="pacApellido2" name="pacApellido2" >
+            <div class="invalid-feedback" id="pacApellido2Error">Escriba segundo apellido.</div>
+          </div>
+          
+          <div class="col-md-4">
+            <label for="pacNacimiento" class="form-label">Fecha de nacimiento <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="date" class="form-control" id="pacNacimiento" name="pacNacimiento" required autocomplete="bday">
+            <div class="invalid-feedback" id="pacNacimientoError">Elija la fecha de nacimiento.</div>
+          </div>
+          
+          <div class="col-md-4">
+            <label for="pacSexo" class="form-label">Sexo <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select class="form-select" id="pacSexo" name="pacSexo" required >
+              <option value="">Seleccione</option><option>Femenino</option><option>Masculino</option><option>Otro</option>
+            </select>
+            <div class="invalid-feedback">Seleccione sexo.</div>
+          </div>
+          
+          <div class="col-md-4">
+            <label for="pacTelefono" class="form-label">Teléfono <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="tel" class="form-control" id="pacTelefono" name="pacTelefono" required inputmode="tel" pattern="[0-9]{7,10}" autocomplete="tel">
+            <div class="invalid-feedback" id="pacTelefonoError">Escriba un teléfono de 7 a 10 dígitos.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="pacCorreo" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" id="pacCorreo" name="pacCorreo" autocomplete="email">
+            <div class="invalid-feedback" id="pacCorreoError">Escriba un correo válido, por ejemplo nombre@correo.com.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="pacDireccion" class="form-label">Dirección</label>
+            <input type="text" class="form-control" id="pacDireccion" name="pacDireccion" autocomplete="street-address">
+            <div class="invalid-feedback" id="pacDireccionError">Escriba dirección.</div>
+          </div>
+          
+          <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+            <p class="nota-obligatorios mb-0">Los campos marcados con <span class="obligatorio">*</span> son obligatorios.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="index.html" class="btn btn-mc-claro"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver</a>
+              <button type="reset" class="btn btn-mc-claro"><i class="bi bi-eraser me-1" aria-hidden="true"></i>Limpiar</button>
+              <button type="submit" class="btn btn-mc-primario"><i class="bi bi-floppy me-1" aria-hidden="true"></i>Guardar paciente</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="mc-pie d-flex flex-wrap justify-content-between gap-2">
+    <span>&copy; <span data-anio>2026</span> MEDICITAS WEB</span>
+    <span><a href="mapa-navegacion.html">Mapa del sitio</a><a href="#ayuda">Ayuda</a><a href="#contacto">Contacto</a></span>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

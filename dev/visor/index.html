@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorrido 3D casa de dos pisos</title>
+<meta name="claude:search" content="Visor 3D interactivo de una casa moderna de dos pisos. Se puede girar el modelo desde afuera o caminar por dentro con joystick en el teléfono o con el teclado en el computador, y saltar a vistas como sala, cocina y terraza. Es un recorrido virtual arquitectónico hecho con three.js a partir de un modelo glTF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1a2230;--acento:#e8772e;--panel:rgba(255,255,255,.92)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe0ea;color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(#fffffff0,#ffffff00);pointer-events:none}
+header img{width:54px;height:auto}
+h1{margin:0;font-size:20px;font-weight:800;line-height:1.05}
+header p{margin:2px 0 0;font-size:14px;opacity:.75}
+#lugar{font-weight:600;color:var(--acento)}
+body:not([data-modo=recorrer]) #lugar{display:none}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:min(680px,calc(100% - 24px))}
+.fila{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--panel);padding:6px;border-radius:14px;box-shadow:0 4px 20px #0002}
+button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:#0000000d}
+button:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+#vistas button{font-weight:400;padding:0 12px}
+.ayuda{font-size:13px;background:var(--panel);padding:4px 12px;border-radius:99px;text-align:center}
+.ayuda span{display:none}
+body:not([data-modo=recorrer]) .ayuda .g{display:inline}
+body[data-modo=recorrer] .ayuda .r{display:inline}
+@media (pointer:coarse){body[data-modo=recorrer] .ayuda .r{display:none}body[data-modo=recorrer] .ayuda .rt{display:inline}}
+#joy{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(150px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;background:#ffffff66;border:2px solid #ffffffcc;touch-action:none;display:none}
+body[data-modo=recorrer] #joy{display:block}
+#joy-bola{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:var(--ink);opacity:.85}
+#b-pantalla{position:fixed;top:12px;right:12px;background:var(--panel)}
+#b-volver{position:fixed;top:12px;right:118px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+#carga{position:fixed;inset:0;display:grid;place-content:center;gap:12px;background:#cfe0ea;text-align:center}
+#carga div{width:240px;height:6px;border-radius:3px;background:#fff}
+#barra{height:100%;width:0;border-radius:3px;background:var(--acento);transition:width .2s}
+@media (max-width:600px){h1{font-size:17px}header img{width:44px}#vistas{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%}#vistas button{flex:none;padding:0 10px;font-size:14px}#joy{bottom:calc(178px + env(safe-area-inset-bottom));width:110px;height:110px}#joy-bola{left:30px;top:30px}.ayuda{font-size:12px}}
+</style>
+</head>
+<body data-modo="girar">
+<canvas id="lienzo" aria-label="Modelo 3D de la casa"></canvas>
+<header>
+  <img src="logo-header.png" alt="LC DEV">
+  <div><h1>Casa de dos pisos</h1><p>Recorrido 3D · <span id="lugar">Entrada</span></p></div>
+</header>
+<a id="b-volver" href="../">‹ LC DEV</a>
+<button id="b-pantalla" type="button">Ampliar</button>
+<div id="joy" aria-label="Joystick para caminar"><div id="joy-bola"></div></div>
+<nav>
+  <p class="ayuda"><span class="g">Arrastre para girar · pellizque o use la rueda para acercar</span><span class="r">W A S D o flechas para caminar · arrastre para mirar · Shift corre</span><span class="rt">Joystick para caminar · deslice el otro dedo para mirar</span></p>
+  <div class="fila" id="vistas"></div>
+  <div class="fila">
+    <button id="b-girar" type="button" aria-pressed="true">Girar el modelo</button>
+    <button id="b-recorrer" type="button" aria-pressed="false">Recorrer por dentro</button>
+  </div>
+</nav>
+<div id="carga"><span id="carga-txt">Cargando modelo…</span><div><div id="barra"></div></div></div>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+</script>
+<script type="module" src="visor.js"></script>
+</body>
+</html>

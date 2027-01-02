@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MEDICITAS WEB - Sistema de Gestión de Citas Médicas">
+  <title>Registrar empleado | MEDICITAS WEB</title>
+  <link rel="icon" href="assets/img/logo-medicitas.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Ir al contenido principal</a>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="mc-barra d-flex align-items-center px-3 px-lg-4 gap-3">
+    <button class="btn btn-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral"
+            aria-controls="menuLateral" aria-label="Abrir menú">
+      <i class="bi bi-list fs-4" aria-hidden="true"></i>
+    </button>
+    <a class="mc-marca d-flex align-items-center gap-2 me-auto" href="index.html">
+      <img src="assets/img/logo-medicitas.png" alt="Logo de MEDICITAS WEB">
+      <span>
+        <span class="nombre d-block">MEDICITAS WEB</span>
+        <span class="lema d-none d-sm-block">Sistema de Gestión de Citas Médicas</span>
+      </span>
+    </a>
+    <span class="mc-usuario d-none d-md-inline"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>Usuario: Administrador</span>
+    <a class="btn btn-salir" href="login.html"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Cerrar sesión</span><span class="visually-hidden d-sm-none">Cerrar sesión</span></a>
+  </header>
+
+  <div class="mc-cuerpo">
+    <!-- ===== Menú lateral (offcanvas en celular) ===== -->
+    <nav class="mc-menu offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-label="Menú principal">
+      <div class="offcanvas-header d-lg-none">
+        <p class="offcanvas-title h5 mb-0" id="menuLateralTitulo">Menú</p>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+      </div>
+      <div class="offcanvas-body d-block py-2">
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Citas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="citas-registrar.html"><i class="bi bi-calendar-plus" aria-hidden="true"></i>Registrar cita</a></li>
+          <li class="nav-item"><a class="nav-link" href="citas-cancelar.html"><i class="bi bi-calendar-x" aria-hidden="true"></i>Cancelar cita</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Personas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="pacientes-registrar.html"><i class="bi bi-person-vcard" aria-hidden="true"></i>Pacientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicos-registrar.html"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Médicos</a></li>
+          <li class="nav-item"><a class="nav-link" href="empleados-registrar.html" aria-current="page"><i class="bi bi-person-badge" aria-hidden="true"></i>Empleados</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Recursos</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="consultorios-registrar.html"><i class="bi bi-door-open" aria-hidden="true"></i>Consultorios</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicamentos-registrar.html"><i class="bi bi-capsule" aria-hidden="true"></i>Medicamentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="tratamientos-registrar.html"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>Tratamientos</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Ayuda</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="mapa-navegacion.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Mapa de navegación</a></li>
+          </ul>
+      </div>
+    </nav>
+
+    <!-- ===== Contenido principal ===== -->
+    <main id="contenido" class="mc-contenido" tabindex="-1">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-item"><a href="empleados-registrar.html">Empleados</a></li><li class="breadcrumb-item active" aria-current="page">Registrar empleado</li></ol></nav>
+      <div id="zonaMensajes" aria-live="polite"></div>
+
+      <h1 class="mc-titulo">Registrar empleado</h1>
+      <form id="formEmpleado" class="mc-tarjeta" data-registro="Empleado" novalidate>
+        <h2 class="mc-subtitulo mb-3">Datos personales</h2>
+        <div class="row g-3">
+          
+          <div class="col-md-6">
+            <label for="empTipoDoc" class="form-label">Tipo de documento <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select class="form-select" id="empTipoDoc" name="empTipoDoc" required >
+              <option value="">Seleccione</option><option value="CC">Cédula de ciudadanía</option><option value="TI">Tarjeta de identidad</option><option value="CE">Cédula de extranjería</option><option value="PA">Pasaporte</option>
+            </select>
+            <div class="invalid-feedback">Seleccione tipo de documento.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="empDocumento" class="form-label">Número de documento <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="empDocumento" name="empDocumento" required inputmode="numeric" pattern="[0-9]{6,12}">
+            <div class="invalid-feedback" id="empDocumentoError">Escriba el número de documento (solo números, de 6 a 12 dígitos).</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="empNombres" class="form-label">Nombres <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="empNombres" name="empNombres" required autocomplete="given-name">
+            <div class="invalid-feedback" id="empNombresError">Escriba nombres.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="empApellidos" class="form-label">Apellidos <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="empApellidos" name="empApellidos" required autocomplete="family-name">
+            <div class="invalid-feedback" id="empApellidosError">Escriba apellidos.</div>
+          </div>
+          
+          <div class="col-md-4">
+            <label for="empCargo" class="form-label">Cargo <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select class="form-select" id="empCargo" name="empCargo" required >
+              <option value="">Seleccione</option><option>Recepcionista</option><option>Administrador</option><option>Auxiliar de enfermería</option>
+            </select>
+            <div class="invalid-feedback">Seleccione cargo.</div>
+          </div>
+          
+          <div class="col-md-4">
+            <label for="empTelefono" class="form-label">Teléfono <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="tel" class="form-control" id="empTelefono" name="empTelefono" required inputmode="tel" pattern="[0-9]{7,10}" autocomplete="tel">
+            <div class="invalid-feedback" id="empTelefonoError">Escriba un teléfono de 7 a 10 dígitos.</div>
+          </div>
+          
+          <div class="col-md-4">
+            <label for="empCorreo" class="form-label">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="email" class="form-control" id="empCorreo" name="empCorreo" required autocomplete="email">
+            <div class="invalid-feedback" id="empCorreoError">Escriba un correo válido, por ejemplo nombre@correo.com.</div>
+          </div>
+        </div>
+        <hr class="my-4">
+        <h2 class="mc-subtitulo mb-3">Usuario de acceso</h2>
+        <div class="row g-3">
+          
+          <div class="col-md-6">
+            <label for="empUsuario" class="form-label">Usuario <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="empUsuario" name="empUsuario" required autocomplete="username" minlength="4">
+            <div class="invalid-feedback" id="empUsuarioError">Escriba un usuario de al menos 4 caracteres.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="empEstado" class="form-label">Estado <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select class="form-select" id="empEstado" name="empEstado" required >
+              <option value="">Seleccione</option><option>Activo</option><option>Inactivo</option>
+            </select>
+            <div class="invalid-feedback">Seleccione estado.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="empClave" class="form-label">Contraseña <span class="obligatorio" aria-hidden="true">*</span></label>
+            <div class="input-group has-validation">
+              <input type="password" class="form-control" id="empClave" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" autocomplete="new-password" aria-describedby="empClaveAyuda">
+              <button class="btn btn-mc-claro" type="button" id="btnVerClave" aria-pressed="false" aria-label="Mostrar contraseña"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              <div class="invalid-feedback">La contraseña debe tener mínimo 8 caracteres, con letras y números.</div>
+            </div>
+            <div class="form-text" id="empClaveAyuda">Mínimo 8 caracteres, con letras y números.</div>
+          </div>
+          
+          <div class="col-md-6">
+            <label for="empConfirmar" class="form-label">Confirmar contraseña <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="password" class="form-control" id="empConfirmar" name="empConfirmar" required autocomplete="new-password">
+            <div class="invalid-feedback" id="empConfirmarError">Las contraseñas no coinciden.</div>
+          </div>
+          <div class="col-12"><div class="alert alert-info d-flex gap-2 mb-0"><i class="bi bi-shield-lock" aria-hidden="true"></i><div>Al guardar se crea el usuario con el que el empleado ingresa al sistema. Solo el Administrador puede registrar empleados.</div></div></div>
+          
+          <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+            <p class="nota-obligatorios mb-0">Los campos marcados con <span class="obligatorio">*</span> son obligatorios.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="index.html" class="btn btn-mc-claro"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver</a>
+              <button type="reset" class="btn btn-mc-claro"><i class="bi bi-eraser me-1" aria-hidden="true"></i>Limpiar</button>
+              <button type="submit" class="btn btn-mc-primario"><i class="bi bi-floppy me-1" aria-hidden="true"></i>Guardar empleado</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="mc-pie d-flex flex-wrap justify-content-between gap-2">
+    <span>&copy; <span data-anio>2026</span> MEDICITAS WEB</span>
+    <span><a href="mapa-navegacion.html">Mapa del sitio</a><a href="#ayuda">Ayuda</a><a href="#contacto">Contacto</a></span>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MEDICITAS WEB - Sistema de Gestión de Citas Médicas">
+  <title>Registrar consultorio | MEDICITAS WEB</title>
+  <link rel="icon" href="assets/img/logo-medicitas.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Ir al contenido principal</a>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="mc-barra d-flex align-items-center px-3 px-lg-4 gap-3">
+    <button class="btn btn-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral"
+            aria-controls="menuLateral" aria-label="Abrir menú">
+      <i class="bi bi-list fs-4" aria-hidden="true"></i>
+    </button>
+    <a class="mc-marca d-flex align-items-center gap-2 me-auto" href="index.html">
+      <img src="assets/img/logo-medicitas.png" alt="Logo de MEDICITAS WEB">
+      <span>
+        <span class="nombre d-block">MEDICITAS WEB</span>
+        <span class="lema d-none d-sm-block">Sistema de Gestión de Citas Médicas</span>
+      </span>
+    </a>
+    <span class="mc-usuario d-none d-md-inline"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>Usuario: Administrador</span>
+    <a class="btn btn-salir" href="login.html"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i><span class="d-none d-sm-inline">Cerrar sesión</span><span class="visually-hidden d-sm-none">Cerrar sesión</span></a>
+  </header>
+
+  <div class="mc-cuerpo">
+    <!-- ===== Menú lateral (offcanvas en celular) ===== -->
+    <nav class="mc-menu offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-label="Menú principal">
+      <div class="offcanvas-header d-lg-none">
+        <p class="offcanvas-title h5 mb-0" id="menuLateralTitulo">Menú</p>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar menú"></button>
+      </div>
+      <div class="offcanvas-body d-block py-2">
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Citas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="citas-registrar.html"><i class="bi bi-calendar-plus" aria-hidden="true"></i>Registrar cita</a></li>
+          <li class="nav-item"><a class="nav-link" href="citas-cancelar.html"><i class="bi bi-calendar-x" aria-hidden="true"></i>Cancelar cita</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Personas</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="pacientes-registrar.html"><i class="bi bi-person-vcard" aria-hidden="true"></i>Pacientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicos-registrar.html"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Médicos</a></li>
+          <li class="nav-item"><a class="nav-link" href="empleados-registrar.html"><i class="bi bi-person-badge" aria-hidden="true"></i>Empleados</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Recursos</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="consultorios-registrar.html" aria-current="page"><i class="bi bi-door-open" aria-hidden="true"></i>Consultorios</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicamentos-registrar.html"><i class="bi bi-capsule" aria-hidden="true"></i>Medicamentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="tratamientos-registrar.html"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i>Tratamientos</a></li>
+          </ul>
+          <p class="titulo-grupo" aria-hidden="true">Ayuda</p>
+          <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="mapa-navegacion.html"><i class="bi bi-diagram-3" aria-hidden="true"></i>Mapa de navegación</a></li>
+          </ul>
+      </div>
+    </nav>
+
+    <!-- ===== Contenido principal ===== -->
+    <main id="contenido" class="mc-contenido" tabindex="-1">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Inicio</a></li><li class="breadcrumb-item"><a href="consultorios-registrar.html">Consultorios</a></li><li class="breadcrumb-item active" aria-current="page">Registrar consultorio</li></ol></nav>
+      <div id="zonaMensajes" aria-live="polite"></div>
+
+      <h1 class="mc-titulo">Registrar consultorio</h1>
+      <div class="row g-4">
+        <div class="col-xl-5">
+          <form id="formConsultorio" class="mc-tarjeta h-100" novalidate>
+            <div class="row g-3">
+              
+          <div class="col-sm-6">
+            <label for="consNumero" class="form-label">Número de consultorio <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="consNumero" name="consNumero" required aria-describedby="consNumeroAyuda" inputmode="numeric" pattern="[0-9]{3}" placeholder="Ej.: 302">
+            <div class="form-text" id="consNumeroAyuda">Tres dígitos; no se puede repetir.</div><div class="invalid-feedback" id="consNumeroError">Escriba el número del consultorio.</div>
+          </div>
+              
+          <div class="col-sm-6">
+            <label for="consPiso" class="form-label">Piso <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input type="number" class="form-control" id="consPiso" name="consPiso" required min="1" max="20">
+            <div class="invalid-feedback" id="consPisoError">Escriba el piso (1 a 20).</div>
+          </div>
+              
+          <div class="col-12">
+            <label for="consDescripcion" class="form-label">Descripción</label>
+            <textarea class="form-control" id="consDescripcion" name="consDescripcion" rows="2" ></textarea>
+            <div class="invalid-feedback">Escriba descripción.</div>
+          </div>
+              
+          <div class="col-sm-6">
+            <label for="consEstado" class="form-label">Estado <span class="obligatorio" aria-hidden="true">*</span></label>
+            <select class="form-select" id="consEstado" name="consEstado" required >
+              <option value="">Seleccione</option><option>Activo</option><option>Inactivo</option>
+            </select>
+            <div class="invalid-feedback">Seleccione estado.</div>
+          </div>
+              <div class="col-12 d-flex flex-wrap justify-content-end gap-2 mt-2">
+                <a href="index.html" class="btn btn-mc-claro"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver</a>
+                <button type="submit" class="btn btn-mc-primario"><i class="bi bi-floppy me-1" aria-hidden="true"></i>Guardar consultorio</button>
+              </div>
+              <p class="nota-obligatorios col-12 mb-0">Los campos marcados con <span class="obligatorio">*</span> son obligatorios.</p>
+            </div>
+          </form>
+        </div>
+        <div class="col-xl-7">
+          <section class="mc-tarjeta h-100" aria-labelledby="tituloConsultorios">
+            <h2 id="tituloConsultorios" class="mc-subtitulo mb-3">Consultorios registrados</h2>
+            <div class="table-responsive">
+              <table class="table mc-tabla" id="tablaConsultorios">
+                <caption class="visually-hidden">Lista de consultorios registrados</caption>
+                <thead><tr><th scope="col">Número</th><th scope="col">Piso</th><th scope="col">Descripción</th><th scope="col">Estado</th></tr></thead>
+                <tbody><tr><td>101</td><td>1</td><td>Medicina general</td><td><span class="estado estado-activo"><i class="bi bi-check-circle" aria-hidden="true"></i>Activo</span></td></tr><tr><td>105</td><td>1</td><td>Dermatología</td><td><span class="estado estado-activo"><i class="bi bi-check-circle" aria-hidden="true"></i>Activo</span></td></tr><tr><td>203</td><td>2</td><td>Pediatría</td><td><span class="estado estado-activo"><i class="bi bi-check-circle" aria-hidden="true"></i>Activo</span></td></tr><tr><td>204</td><td>2</td><td>Cardiología</td><td><span class="estado estado-inactivo"><i class="bi bi-slash-circle" aria-hidden="true"></i>Inactivo</span></td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="mc-pie d-flex flex-wrap justify-content-between gap-2">
+    <span>&copy; <span data-anio>2026</span> MEDICITAS WEB</span>
+    <span><a href="mapa-navegacion.html">Mapa del sitio</a><a href="#ayuda">Ayuda</a><a href="#contacto">Contacto</a></span>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
